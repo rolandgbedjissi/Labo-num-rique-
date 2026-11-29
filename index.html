@@ -1,1 +1,117 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="google-site-verification" content="q1ps5C7yWOg7farKoqV7A-KCGvnLhwJRtH1fCV2tMl8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Labo numérique de chimie : molarité, dilution, pH, titrage, rapport de TP</title><meta name="description" content="Application gratuite de calculs d’analyses chimiques : molarité, dilution, pH, titrages, dureté de l’eau, étalonnage, statistiques et rapport de TP automatique. Par GBEDJISSI Roland."><meta name="author" content="GBEDJISSI Roland"><link rel="canonical" href="https://rolandgbedjissi.github.io/Labo-num-rique-/"><meta property="og:type" content="website"><meta property="og:title" content="Labo numérique : ton TP de chimie dans ta poche"><meta property="og:description" content="Molarité, dilution, pH, titrages, dureté de l’eau, étalonnage, statistiques et rapport de TP automatique. Gratuit."><meta property="og:url" content="https://rolandgbedjissi.github.io/Labo-num-rique-/"><meta name="theme-color" content="#0b6b5f"><style>html,body{margin:0;height:100%}body{display:flex;flex-direction:column}iframe{border:0;flex:1;min-height:0;width:100%}footer{font:12px/1.4 system-ui,sans-serif;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));text-align:center;background:#0b6b5f;color:#fff}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style></head><body><h1 class="sr">Labo numérique de chimie</h1><p class="sr">Application gratuite de calculs d’analyses chimiques : molarité, dilution, dissolution, pH, titrages acide-base, redox, EDTA et chlorures, dureté de l’eau, conformité de l’eau, courbe d’étalonnage, statistiques et rédaction automatique du rapport de TP. Créée par GBEDJISSI Roland, Licence en Chimie Fondamentale (FAST/UAC).</p><iframe src="Labo%20num%C3%A9rique%20(3).html" title="Labo numérique"></iframe><footer>© GBEDJISSI Roland. Partage du lien autorisé. Copie ou modification interdite sans l’accord de l’auteur.</footer><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="q1ps5C7yWOg7farKoqV7A-KCGvnLhwJRtH1fCV2tMl8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GR13 Labo : labo numérique de chimie gratuit (molarité, pH, titrage, rapport de TP)</title>
+<meta name="description" content="Application gratuite de calculs d’analyses chimiques en français : molarité, dilution, pH, titrages, dureté de l’eau, étalonnage, statistiques, électrochimie et rapport de TP écrit automatiquement. Par GBEDJISSI Roland.">
+<meta name="author" content="GBEDJISSI Roland">
+<link rel="canonical" href="https://rolandgbedjissi.github.io/Labo-num-rique-/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b6b5f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="GR13 Labo : ton TP de chimie dans ta poche">
+<meta property="og:description" content="Molarité, dilution, pH, titrages, dureté de l’eau, étalonnage, statistiques, électrochimie et rapport de TP automatique. Gratuit.">
+<meta property="og:url" content="https://rolandgbedjissi.github.io/Labo-num-rique-/">
+<meta property="og:image" content="https://rolandgbedjissi.github.io/Labo-num-rique-/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GR13 Labo : Labo numérique","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android","inLanguage":"fr","url":"https://rolandgbedjissi.github.io/Labo-num-rique-/","description":"Calculs d’analyses chimiques et rapport de TP automatique : molarité, dilution, pH, titrages, dureté de l’eau, étalonnage, statistiques, électrochimie.","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"},"author":{"@type":"Person","name":"GBEDJISSI Roland"}}</script>
+<style>
+:root{--bg:#f2f5f3;--ink:#13211c;--mute:#5b6b64;--line:#c9d5cf;--acc:#0b6b5f;--accink:#fff;--card:#fff;--amb:#f0a24f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1815;--ink:#e6efeb;--mute:#93a39b;--line:#2a3b35;--acc:#4fc3b0;--accink:#06201b;--card:#16231f;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding:calc(14px + env(safe-area-inset-top,0px)) 0 10px;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img{width:44px;height:44px;border-radius:10px}
+header b{font-size:20px}
+nav{margin-left:auto;display:flex;gap:14px;font-size:15px}
+nav a{color:var(--acc);text-decoration:none}
+.hero{padding:34px 0 26px}
+h1{font-size:34px;line-height:1.2;margin:0 0 12px}
+h2{font-size:24px;margin:0 0 12px}
+.lead{font-size:19px;color:var(--mute);margin:0 0 20px}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);padding:14px 22px;border-radius:10px;font-weight:600;text-decoration:none;margin:0 8px 10px 0}
+.btn.o{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.badge{display:inline-block;background:var(--amb);color:#062e28;font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:12px}
+section{padding:22px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h3{margin:0 0 4px;font-size:18px;color:var(--acc)}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+ol,ul{padding-left:22px}li{margin:6px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+footer{padding:24px 0 34px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="icon-192.png" alt="Logo GR13 Labo" width="44" height="44"><b>GR13 Labo</b>
+<nav aria-label="Menu"><a href="#fonctions">Fonctions</a><a href="#utiliser">Utiliser</a><a href="#faq">Questions</a></nav></div></header>
+<main>
+<div class="w">
+<div class="hero">
+<span class="badge">100 % gratuit</span>
+<h1>Le laboratoire de chimie dans ta poche</h1>
+<p class="lead">Calculs d’analyses chimiques et rapport de TP écrit automatiquement. En français, sur téléphone, et même sans internet après une première ouverture.</p>
+<a class="btn" href="Labo%20num%C3%A9rique%20(3).html">Ouvrir le Labo numérique</a><a class="btn o" href="#utiliser">Comment l’utiliser</a>
+</div>
+
+<section id="fonctions">
+<h2>Ce que tu peux faire</h2>
+<div class="grid">
+<div class="card"><h3>Solutions</h3><p>Molarité, dilution avec facteur de dilution, dissolution d’un solide avec pureté, pH des acides et bases (contrôle de l’approximation).</p></div>
+<div class="card"><h3>Titrages</h3><p>Concentration par titrage acido-basique, redox, EDTA ou chlorures, avec plusieurs essais. Dureté de l’eau en mg/L de CaCO₃ et en °f.</p></div>
+<div class="card"><h3>Eau</h3><p>Conformité de l’eau à la norme de ton choix, avec les limites affichées.</p></div>
+<div class="card"><h3>Étalonnage</h3><p>Droite d’étalonnage, équation, R², domaine de validité et concentration de l’échantillon.</p></div>
+<div class="card"><h3>Statistiques</h3><p>Moyenne, médiane, écart-type, RSD, erreurs et valeurs suspectes, pour plusieurs grandeurs à la fois.</p></div>
+<div class="card"><h3>Électrochimie</h3><p>Équation de Nernst, pile, électrolyse (lois de Faraday), conductimétrie.</p></div>
+<div class="card"><h3>Rapport de TP</h3><p>Un rapport complet avec tes données, tes calculs, tes conclusions et les réponses aux consignes de l’énoncé.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Pourquoi l’utiliser</h2>
+<ul>
+<li><b>Tu comprends</b> : chaque résultat montre la formule, le remplacement numérique et les étapes.</li>
+<li><b>Tu peux te fier aux alertes</b> : valeurs impossibles refusées, essai suspect signalé sans être exclu sans ton accord.</li>
+<li><b>Tu gagnes du temps</b> : le rapport de TP s’écrit à partir de tes vrais résultats.</li>
+<li><b>Tu l’as partout</b> : sur téléphone, avec ou sans connexion.</li>
+</ul>
+</section>
+
+<section id="utiliser">
+<h2>Comment l’utiliser</h2>
+<ol>
+<li>Appuie sur <b>Ouvrir le Labo numérique</b>.</li>
+<li>Choisis l’onglet qui correspond à ton exercice.</li>
+<li>Remplis les cases (volumes en mL, concentrations en mol/L ; virgule ou point acceptés) puis appuie sur <b>Calculer</b>.</li>
+<li>Dans l’onglet <b>Rapport</b>, écris ton nom et le titre du TP : le rapport se rédige tout seul. Copie-le.</li>
+</ol>
+<p><b>Sur téléphone :</b> ouvre le lien avec Chrome, puis menu ⋮ et « Ajouter à l’écran d’accueil ». Après une première ouverture avec internet, le labo marche aussi sans connexion.</p>
+</section>
+
+<section id="faq">
+<h2>Questions fréquentes</h2>
+<details><summary>Est-ce gratuit ?</summary><p>Oui, entièrement gratuit.</p></details>
+<details><summary>Faut-il internet ?</summary><p>Seulement pour la première ouverture. Ensuite, le labo marche hors connexion. La lecture d’une photo d’énoncé demande internet.</p></details>
+<details><summary>Les résultats sont-ils fiables ?</summary><p>Les calculs sont vérifiés sur des exercices connus, mais le labo reste un outil d’aide. Vérifie toujours avec ton cours, ta méthode et ton enseignant.</p></details>
+<details><summary>Comment donner mon avis ou signaler une erreur ?</summary><p>Écris-moi sur la page Facebook GR13Labo : dis-moi ce qui t’a bloqué, ce qui manque et quel TP tu aimerais y voir.</p></details>
+</section>
+
+<section>
+<h2>À propos</h2>
+<p>GR13 Labo est créé par <b>GBEDJISSI Roland</b>, titulaire d’une Licence en Chimie Fondamentale (Faculté des Sciences et Techniques, Université d’Abomey-Calavi, Bénin), pour aider les étudiants et les élèves dans leurs travaux pratiques.</p>
+</section>
+</div>
+</main>
+<footer><div class="w">© GBEDJISSI Roland. Partage du lien autorisé. Copie ou modification interdite sans l’accord de l’auteur.</div></footer>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>
