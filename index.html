@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q1ps5C7yWOg7farKoqV7A-KCGvnLhwJRtH1fCV2tMl8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GR13 Labo : labo numérique de chimie gratuit (molarité, pH, titrage, rapport de TP)</title>
-<meta name="description" content="Application gratuite de calculs d’analyses chimiques en français : molarité, dilution, pH, titrages, dureté de l’eau, étalonnage, statistiques, électrochimie et rapport de TP écrit automatiquement. Par GBEDJISSI Roland.">
+<title>GR13 Labo : labo de chimie gratuit (titrage, pH, spectroscopie, chromatographie)</title>
+<meta name="description" content="Application gratuite de chimie en français : molarité, titrages, pH, étalonnage, chromatographie, spectroscopie et rapport de TP écrit automatiquement. Par GBEDJISSI Roland.">
 <meta name="author" content="GBEDJISSI Roland">
 <link rel="canonical" href="https://rolandgbedjissi.github.io/Labo-num-rique-/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,10 +15,10 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="GR13 Labo : ton TP de chimie dans ta poche">
-<meta property="og:description" content="Molarité, dilution, pH, titrages, dureté de l’eau, étalonnage, statistiques, électrochimie et rapport de TP automatique. Gratuit.">
+<meta property="og:description" content="Molarité, titrages, pH, étalonnage, chromatographie, spectroscopie (UV-visible, IR, RMN, masse) et rapport de TP automatique. Gratuit.">
 <meta property="og:url" content="https://rolandgbedjissi.github.io/Labo-num-rique-/">
 <meta property="og:image" content="https://rolandgbedjissi.github.io/Labo-num-rique-/icon-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GR13 Labo : Labo numérique","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android","inLanguage":"fr","url":"https://rolandgbedjissi.github.io/Labo-num-rique-/","description":"Calculs d’analyses chimiques et rapport de TP automatique : molarité, dilution, pH, titrages, dureté de l’eau, étalonnage, statistiques, électrochimie.","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"},"author":{"@type":"Person","name":"GBEDJISSI Roland"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GR13 Labo : Labo numérique","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android","inLanguage":"fr","url":"https://rolandgbedjissi.github.io/Labo-num-rique-/","description":"Calculs d’analyses chimiques et rapport de TP automatique : molarité, dilution, pH, titrages (Mohr, Volhard), dureté de l’eau, étalonnage, statistiques, électrochimie, chromatographie, spectroscopie moléculaire et organique.","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"},"author":{"@type":"Person","name":"GBEDJISSI Roland"}}</script>
 <style>
 :root{--bg:#f2f5f3;--ink:#13211c;--mute:#5b6b64;--line:#c9d5cf;--acc:#0b6b5f;--accink:#fff;--card:#fff;--amb:#f0a24f;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1815;--ink:#e6efeb;--mute:#93a39b;--line:#2a3b35;--acc:#4fc3b0;--accink:#06201b;--card:#16231f;color-scheme:dark}}
@@ -66,12 +66,15 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
 <section id="fonctions">
 <h2>Ce que tu peux faire</h2>
 <div class="grid">
-<div class="card"><h3>Solutions</h3><p>Molarité, dilution avec facteur de dilution, dissolution d’un solide avec pureté, pH des acides et bases (contrôle de l’approximation).</p></div>
-<div class="card"><h3>Titrages</h3><p>Concentration par titrage acido-basique, redox, EDTA ou chlorures, avec plusieurs essais. Dureté de l’eau en mg/L de CaCO₃ et en °f.</p></div>
+<div class="card"><h3>Solutions</h3><p>Molarité (cherche C, n, m ou V), dilution avec facteur de dilution, dissolution d’un solide avec pureté, pH des acides et bases (contrôle de l’approximation).</p></div>
+<div class="card"><h3>Titrages</h3><p>Acido-basique, redox, iodométrie, EDTA, Mohr, Volhard et Charpentier-Volhard : l’équation exacte de ta réaction, plusieurs essais et le calcul étape par étape. Dureté de l’eau en mg/L de CaCO₃ et en °f.</p></div>
 <div class="card"><h3>Eau</h3><p>Conformité de l’eau à la norme de ton choix, avec les limites affichées.</p></div>
 <div class="card"><h3>Étalonnage</h3><p>Droite d’étalonnage, équation, R², domaine de validité et concentration de l’échantillon.</p></div>
 <div class="card"><h3>Statistiques</h3><p>Moyenne, médiane, écart-type, RSD, erreurs et valeurs suspectes, pour plusieurs grandeurs à la fois.</p></div>
 <div class="card"><h3>Électrochimie</h3><p>Équation de Nernst, pile, électrolyse (lois de Faraday), conductimétrie.</p></div>
+<div class="card"><h3>Chromatographie</h3><p>Rf en CCM, qualité d’une séparation (k, α, plateaux, résolution), composition par aires et dosage par étalon interne.</p></div>
+<div class="card"><h3>Spectroscopie moléculaire</h3><p>Loi de Beer-Lambert, conversions de λ, nombre d’onde et énergie, vibration d’une liaison, dosage d’un mélange de deux espèces.</p></div>
+<div class="card"><h3>Spectroscopie organique</h3><p>Indice d’insaturation, bandes IR, RMN du proton (déplacement, multiplicité, intégration) et spectrométrie de masse.</p></div>
 <div class="card"><h3>Rapport de TP</h3><p>Un rapport complet avec tes données, tes calculs, tes conclusions et les réponses aux consignes de l’énoncé.</p></div>
 </div>
 </section>
@@ -79,7 +82,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
 <section>
 <h2>Pourquoi l’utiliser</h2>
 <ul>
-<li><b>Tu comprends</b> : chaque résultat montre la formule, le remplacement numérique et les étapes.</li>
+<li><b>Tu comprends</b> : chaque onglet explique ses symboles (Cx, Vx, Ct…), puis montre la formule, le remplacement numérique et les étapes.</li>
 <li><b>Tu peux te fier aux alertes</b> : valeurs impossibles refusées, essai suspect signalé sans être exclu sans ton accord.</li>
 <li><b>Tu gagnes du temps</b> : le rapport de TP s’écrit à partir de tes vrais résultats.</li>
 <li><b>Tu l’as partout</b> : sur téléphone, avec ou sans connexion.</li>
