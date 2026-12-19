@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rolandgbedjissi.github.io/Labo-num-rique-/sitemap.xml
