@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manipulations virtuelles – Titrage, TA, TAC, dureté, spectrophotométrie | Laboratoire Numérique</title>
+<meta name="claude:search" content="Laboratoire virtuel de chimie analytique : simulation théorique de titrages acide-base et manipulations à réaliser soi-même (paillasse, burette, indicateur coloré, pH-mètre, TA, TAC, dureté, chlorures, vinaigre, spectrophotométrie). Questions, correction et fiche de TP. Ressemble à un simulateur de TP de chimie.">
+<meta name="description" content="Manipulation virtuelle de titrage : choisis ton matériel, prépare ta paillasse, dose l'acide chlorhydrique et découvre tes erreurs.">
+<style>
+:root{--bg:#e8eeec;--card:#fbfcfb;--ink:#12302f;--mut:#5a7270;--acc:#0f6f66;--acc2:#b4541a;--line:#c9d6d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 6px;max-width:660px;margin:auto}
+h1{font:700 26px/1.15 Georgia,serif;margin:0 0 4px}
+header p{margin:0;color:var(--mut);font-size:14px}
+main{max-width:660px;margin:auto;padding:8px 12px 40px;display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+h2{font:700 17px Georgia,serif;margin:0 0 8px}
+small,.mut{color:var(--mut);font-size:13px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.it{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:8px 4px;text-align:center;font-size:12px;color:var(--ink);cursor:pointer}
+.it svg{width:34px;height:46px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linejoin:round;display:block;margin:0 auto 3px}
+.it.on{border-color:var(--acc);background:#d9efe9}
+.it:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+svg.sc{width:100%;max-width:340px;display:block;margin:auto}
+.read{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0;font-size:15px}
+.read b{font-size:22px;font-variant-numeric:tabular-nums}
+button{font:inherit;padding:10px 8px;border-radius:7px;border:1px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
+button:active{background:#d7ebe8}
+button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--acc);color:#fff;font-weight:600}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g1{display:grid;gap:8px}
+.full{grid-column:1/-1}
+#msg{min-height:44px;background:#e3ece9;border-radius:6px;padding:8px 10px;font-size:14px;margin-top:10px}
+canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.msg2{margin-top:10px;padding:10px;border-radius:6px;font-size:15px}
+.ok{background:#d9efe3}.mid{background:#f7ecd0}.bad{background:#f6dcd2}
+ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+li{margin-bottom:4px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:660px;margin:8px auto 0;padding:0 12px}
+.st{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 3px;text-align:center;font-size:11px;color:var(--mut);line-height:1.2}
+.st b{display:block;font-size:17px}
+.st.on{border-color:var(--acc);background:#d9efe9;color:var(--ink);font-weight:600}
+.st.dn{background:#e3ece9;color:var(--ink)}
+.bn{background:#d9efe3;border:1px solid #9fd1b5;border-radius:8px;padding:10px;margin-top:10px;font-size:14px}
+dl.bl{margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:14px}
+dl.bl dt{color:var(--mut)}dl.bl dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.er{border-left:4px solid var(--acc2);background:#fbf1ea;border-radius:4px;padding:8px 10px;margin-bottom:8px;font-size:14px}
+.er.v{border-color:var(--acc);background:#eef6f4}
+.g button small{display:block;font-size:11px;color:var(--mut)}
+#toast{position:fixed;left:12px;right:12px;bottom:14px;max-width:636px;margin:auto;background:#12302f;color:#fff;padding:10px 12px;border-radius:8px;font-size:14px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+.sp .ti,.sp #steps{display:none}#sp{display:none}.sp #sp{display:block}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:0 12px 24px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="s-b" viewBox="0 0 40 56"><rect x="16" y="2" width="8" height="38" rx="1.5"/><path d="M16 40h8l-3 12h-2z"/><path d="M12 12h4M12 22h4M12 32h4"/></symbol>
+ <symbol id="s-e" viewBox="0 0 40 56"><path d="M16 6h8v14l12 30H4l12-30z"/><path d="M12 38h16"/></symbol>
+ <symbol id="s-k" viewBox="0 0 40 56"><path d="M8 8h24v40H8z"/><path d="M8 20h6M8 32h6M8 14h4"/></symbol>
+ <symbol id="s-c" viewBox="0 0 40 56"><path d="M14 4h12v44H14z"/><path d="M14 14h5M14 24h5M14 34h5"/></symbol>
+ <symbol id="s-p" viewBox="0 0 40 56"><path d="M18 2h4v8h3v32l-5 10-5-10V10h3z"/><path d="M15 26h10"/></symbol>
+ <symbol id="s-f" viewBox="0 0 40 56"><path d="M4 6h32L24 26v22h-8V26z"/></symbol>
+ <symbol id="s-n" viewBox="0 0 40 56"><path d="M16 4h8v8l6 6v30H10V18l6-6z"/><rect x="13" y="26" width="14" height="12"/></symbol>
+ <symbol id="s-t" viewBox="0 0 40 56"><rect x="4" y="28" width="32" height="10"/></symbol>
+</svg>
+<header>
+  <h1>Manipulations virtuelles</h1>
+  <p id="hp"></p>
+</header>
+<div class="steps" id="steps"></div>
+<main>
+  <section class="card">
+    <div class="g"><button id="mSim">🔵 Mode simulation</button><button id="mMan" class="main">🟢 Mode manipulation</button></div>
+    <small id="mnote"></small>
+  </section>
+  <section class="card" id="sim" hidden>
+    <h2>🔵 Simulation théorique (acide-base)</h2>
+    <label for="st">Espèce dosée</label>
+    <select id="st"><option value="AF">Acide fort (HCl) dosé par NaOH</option><option value="Af">Acide faible (CH₃COOH) dosé par NaOH</option><option value="BF">Base forte (NaOH) dosée par HCl</option><option value="Bf">Base faible (NH₃) dosée par HCl</option></select>
+    <div class="g" style="margin-top:8px">
+      <label>C espèce dosée (mol/L)<input id="sC" value="0,100" inputmode="decimal"></label>
+      <label>Prise d'essai (mL)<input id="sV" value="10" inputmode="decimal"></label>
+      <label>C titrant (mol/L)<input id="sT" value="0,100" inputmode="decimal"></label>
+      <label id="kl">pKa<input id="sK" value="4,76" inputmode="decimal"></label>
+    </div>
+    <button id="sgo" class="main" style="width:100%;margin-top:10px">Simuler</button>
+    <canvas id="cs" width="640" height="400" style="margin-top:10px;display:none"></canvas>
+    <div id="sres"></div>
+  </section>
+<div id="manw" style="display:grid;gap:12px">
+  <section class="card"><h2>Choisis ta manipulation</h2><select id="man" aria-label="Manipulation"></select>
+    <details style="margin-top:8px"><summary>Prochaines manipulations</summary><ul class="mut" style="font-size:14px"><li>Préparation de solutions</li><li>Dilution</li><li>Étalonnage</li><li>Électrochimie</li><li>Analyse de l'eau</li><li>Chromatographie</li><li>Contrôle qualité</li></ul></details></section>
+  <section class="card ti">
+    <h2>① Préparation du matériel</h2>
+    <div id="mission" class="bn" style="margin:6px 0 10px"></div>
+    <small>Touche un objet pour le poser sur ta paillasse (touche-le encore pour le ranger). À toi de choisir ce dont tu as besoin.</small>
+    <div class="shelf" id="shelf" style="margin-top:10px"></div>
+    <button id="help" style="margin-top:10px;width:100%">Besoin d'aide ?</button>
+    <div id="helpbox" hidden style="margin-top:10px">
+      <div class="g"><button id="h1">Quel matériel ?</button><button id="h2">Un indice</button></div>
+      <div id="helptxt" class="msg2 mid" style="margin-top:8px" hidden></div>
+    </div>
+  </section>
+
+  <section class="card ti">
+    <h2>② Préparation expérimentale</h2>
+    <svg id="scene" class="sc" viewBox="0 0 320 380" role="img" aria-label="Paillasse de laboratoire"></svg>
+    <div class="read"><span>Lecture à la burette <small>(au 0,01 mL)</small></span><b id="vol">–</b></div>
+    <small id="lec" class="mut"></small>
+    <div class="read" id="phrow" hidden><span>pH-mètre</span><b id="phv">–</b></div>
+    <h2 style="margin-top:10px">Gestes possibles</h2>
+    <div class="g1" id="acts"></div>
+    <div id="msg">Choisis ton matériel sur l'étagère.</div>
+  </section>
+
+  <section class="card ti">
+    <h2>③ Titrage</h2>
+    <div class="g" id="adds">
+      <button data-dv="1">+ 1 mL<small>dosage rapide</small></button>
+      <button data-dv="0.5">+ 0,5 mL<small>on approche</small></button>
+      <button data-dv="0.1">+ 0,1 mL<small>près du virage</small></button>
+      <button data-dv="0.05">+ 1 goutte<small>≈ 0,05 mL · précis</small></button>
+    </div>
+    <div id="slow" class="msg2 mid" hidden></div>
+    <div id="vir"></div>
+    <small>Lis le bas du ménisque. Le virage est détecté quand la couleur change de façon persistante.</small>
+    <label class="chk"><input type="checkbox" id="aide"> Brancher un pH-mètre (tableau des mesures et courbe)</label>
+    <div class="g" style="margin-top:8px"><input id="mv" inputmode="decimal" placeholder="Volume manuel (mL), ex. 0,25" style="padding:10px;border:1px solid var(--line);border-radius:7px;font:inherit"><button id="mvb">Ajouter ce volume</button></div>
+    <div id="mtab" hidden style="margin-top:10px"><h2>Tableau des mesures</h2>
+      <label class="chk"><input type="checkbox" id="der"> Afficher ΔpH/ΔV (méthode de la dérivée)</label>
+      <div style="max-height:230px;overflow:auto;margin-top:6px"><table><thead><tr><th>n°</th><th>V lu (mL)</th><th>pH</th><th id="dh" hidden>ΔpH/ΔV</th></tr></thead><tbody id="mrows"></tbody></table></div></div>
+  </section>
+
+  <section class="card ti" id="cardcurve" hidden>
+    <h2>Courbe pH = f(V)</h2>
+    <canvas id="cv" width="640" height="400"></canvas>
+  </section>
+
+  <section class="card ti">
+    <h2>④ Exploitation des résultats</h2>
+    <small>Réalise la manipulation, puis réponds avec tes propres mesures. Les réponses restent masquées jusqu'à « Vérifier mes réponses ».</small>
+    <div id="qa" style="margin:10px 0"></div>
+    <div id="qres"></div>
+    <table>
+      <thead><tr><th>Essai</th><th>V<sub>éq</sub> lu (mL)</th><th id="th3"></th></tr></thead>
+      <tbody id="rows"><tr><td colspan="3" class="mut">Aucun essai enregistré.</td></tr></tbody>
+    </table>
+    <div id="stats" style="font-size:14px;margin-top:8px"></div>
+    <small id="fm"></small>
+    <div class="g" style="margin-top:10px">
+      <button id="verif" class="main" disabled>Vérifier mes réponses</button>
+      <button id="bilan" class="main" disabled>CORRIGER LA MANIPULATION</button>
+      <button id="fiche" disabled>Fiche TP</button>
+      <button id="next" disabled>Essai suivant</button>
+      <button id="fresh" class="full">Nouvelle solution inconnue (tout recommencer)</button>
+    </div>
+    <div id="verdict"></div>
+    <div id="fichebox"></div>
+  </section>
+  <section class="card" id="sp">
+    <h2>Spectrophotométrie</h2>
+    <small>Dose une solution de permanganate de potassium (violette) par sa couleur : règle l'appareil, trace la droite d'étalonnage, puis mesure la solution inconnue. Indice : une solution violette absorbe surtout la lumière verte.</small>
+    <div style="margin-top:10px"><label for="spl">Longueur d'onde : <b id="splv">450</b> nm</label><input id="spl" type="range" min="400" max="700" step="10" value="450" style="width:100%"></div>
+    <div class="g" style="margin-top:8px"><button id="spb">Faire le blanc (eau distillée)</button><button id="spu" class="main">Mesurer l'inconnue</button></div>
+    <h2 style="margin-top:12px">Solutions étalons</h2>
+    <div class="g" id="spe"></div>
+    <div class="read"><span>Absorbance</span><b id="spa">–</b></div>
+    <canvas id="spc" width="640" height="380"></canvas>
+    <table><thead><tr><th>C (mg/L)</th><th>A</th></tr></thead><tbody id="spt"></tbody></table>
+    <div class="g" style="margin-top:10px"><button id="spk" class="main">Voir mon bilan</button><button id="spn">Nouvelle inconnue</button></div>
+    <div id="spr" hidden></div>
+  </section>
+</div>
+</main>
+<div id="toast" role="status"></div>
+<footer>Laboratoire Numérique · GBEDJISSI Roland</footer>
+
+<script>
+let Cb0=.1,Va0=10,K=.01;const Kw=1e-14,$=id=>document.getElementById(id),fr=(x,n)=>x.toFixed(n).replace('.',',');
+let ITEMS=[],NAME={};
+const IND={phph:{n:'phénolphtaléine',lo:8.2,hi:10,a:[225,238,250,.55],b:[220,40,150,.85]},bbt:{n:'bleu de bromothymol',lo:6,hi:7.6,a:[240,205,40,.85],b:[40,100,200,.85]},hel:{n:'hélianthine',lo:3.1,hi:4.4,a:[225,55,45,.85],b:[245,205,40,.85]}};
+const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return(u-3)*Math.SQRT2};
+const num=id=>{const x=parseFloat(($(id).value||'').replace(',','.'));return isFinite(x)?x:NaN};
+const plain=s=>String(s).replace(/<[^>]+>/g,'');
+// pH exact par bilan de charges (acide fort si pKa absent) : commun à la simulation et à la manipulation
+function phTrue(ca,va,cb,v,pKa){const nb=cb*v/(va+v),c=ca*va/(va+v),Ka=pKa==null?null:Math.pow(10,-pKa),f=h=>h+nb-Kw/h-(Ka==null?c:c*Ka/(Ka+h));let lo=-14,hi=0;for(let i=0;i<90;i++){const m=(lo+hi)/2;if(f(Math.pow(10,m))>0)hi=m;else lo=m}return-(lo+hi)/2}
+function jumpOf(){const vt=Ca/K,a=phTrue(Ca,Va0,Cb0,vt-.05,M.pKa),b=phTrue(Ca,Va0,Cb0,vt+.05,M.pKa);return[Math.min(a,b),Math.max(a,b)]}
+const goodInds=j=>Object.keys(IND).filter(k=>{const m=(IND[k].lo+IND[k].hi)/2;return m>=j[0]&&m<=j[1]});
+const goodNow=()=>M.gen?Object.keys(M.ind).filter(k=>!M.ind[k].bad):goodInds(jumpOf());
+// Architecture réutilisable : chaque manipulation (config MS) partage étapes, questions et fiche
+const MANIPS={etapes:['Préparation du matériel','Préparation expérimentale','Titrage','Exploitation des résultats'],
+ questions:[
+  {id:1,n:1,l:()=>'Quel est le volume à l\'équivalence V<sub>éq</sub> (mL) ?',t:'num',check:(v,c)=>!isFinite(v)?{ok:false,m:'Réponse manquante.'}:Math.abs(v-c.vth)/c.vth<=.03?{ok:true,m:fr(v,2)+' mL : cohérent avec la référence ('+fr(c.vth,2)+' mL, écart ≤ 3 %).'}:{ok:false,m:'écart notable avec la référence ('+fr(c.vth,2)+' mL). Vérifie ta lecture et ta méthode.'}},
+  {id:2,n:2,l:()=>'Quel indicateur choisir ?',t:'sel',o:()=>[['','—']].concat(Object.keys(M.ind).map(k=>[k,cap(M.ind[k].n)])),check:(v,c)=>!v?{ok:false,m:'Réponse manquante.'}:c.gi.includes(v)?{ok:true,m:'adapté : son virage se produit à l\'équivalence.'}:{ok:false,m:'mal adapté. Adapté(s) ici : '+c.gi.map(k=>M.ind[k].n).join(', ')+'.'}},
+  {id:3,n:3,l:()=>'Pourquoi ?',t:'sel',o:()=>[['','—'],['a','Son virage se produit à l\'équivalence du dosage'],['b','Il change de couleur à pH 7 pour tous les dosages'],['c','C\'est le plus utilisé']],check:v=>!v?{ok:false,m:'Réponse manquante.'}:v==='a'?{ok:true,m:'oui : le virage doit coïncider avec l\'équivalence (dans le saut de pH pour un dosage acide-base).'}:{ok:false,m:'la bonne raison : son virage se produit à l\'équivalence du dosage.'}},
+  {id:4,n:4,l:()=>'Quelle est la valeur de '+M.r+' ('+M.u+') ?',t:'num',check:(v,c)=>!isFinite(v)?{ok:false,m:'Réponse manquante.'}:Math.abs(v-c.ca)/c.ca<=.03?{ok:true,m:fr(v,M.d)+' '+M.u+' : cohérent avec la référence ('+fr(c.ca,M.d)+' '+M.u+', écart ≤ 3 %).'}:{ok:false,m:'écart notable avec la référence ('+fr(c.ca,M.d)+' '+M.u+'). Revois ton Véq et ton calcul.'}},
+  {id:5,n:5,l:()=>'Quelle est l\'erreur relative de ton résultat (%) ?',t:'num',check:(v,c)=>{const q=num('q4'),e=(q-c.ca)/c.ca*100;return !isFinite(v)?{ok:false,m:'Réponse manquante.'}:!isFinite(e)?{ok:false,m:'remplis d\'abord la question 4.'}:Math.abs(v-e)<=.6?{ok:true,m:fr(e,2)+' % par rapport à la référence.'}:{ok:false,m:'avec ton résultat, on trouve '+fr(e,2)+' % (erreur relative = écart / valeur de référence × 100).'}}},
+  {id:6,n:6,l:()=>'Ton résultat est-il satisfaisant ?',t:'sel',o:()=>[['','—'],['o','Oui (erreur ≤ 3 %)'],['n','Non (erreur > 3 %)']],check:(v,c)=>{if(!v)return{ok:false,m:'Réponse manquante.'};const e=Math.abs((num('q4')-c.ca)/c.ca*100),s=isFinite(e)&&e<=3;return(v==='o')===s?{ok:true,m:s?'oui, ton erreur est faible.':'non, l\'erreur dépasse 3 %.'}:{ok:false,m:s?'ton erreur est ≤ 3 % : résultat satisfaisant.':'ton erreur dépasse 3 % : résultat à améliorer.'}}},
+  {id:7,n:7,l:()=>'Quelle conclusion peux-tu tirer ?',t:'txt',check:null}]};
+function buildQA(){$('qa').innerHTML=MANIPS.questions.map(q=>`<div style="margin-bottom:10px"><label for="q${q.id}"><b>${q.n}.</b> ${q.l()}</label>`+(q.t==='sel'?`<select id="q${q.id}">${q.o().map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`:q.t==='txt'?`<textarea id="q${q.id}" rows="3" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:7px"></textarea>`:`<input id="q${q.id}" inputmode="decimal" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;font:inherit">`)+'</div>').join('')}
+let Ca,S,essais,hintN=0;
+const has=k=>S.items.has(k);
+function resetTitr(){S.V=0;S.pts=[];S.acid=0;S.vessel=null;S.tool=null;S.ind=null;S.under=false;S.done=false;S.run=null;S.committed=false;S.meterUsed=false}
+function newAll(){Ca=M.gen?Math.round((5+Math.random()*10)*100)/100*K:Math.round((.05+Math.random()*.1)*1e4)/1e4;essais=[];S={items:new Set(),rinsedN:false,filled:false,bubble:false,funnel:false,pipR:false,spill:false};resetTitr();buildQA();$('qres').innerHTML='';$('verdict').innerHTML='';$('fichebox').innerHTML='';$('mission').innerHTML='<b>Mission</b> : '+M.hp+' Réalise la manipulation, puis détermine '+M.r+' à partir de tes propres mesures.';msg('Choisis ton matériel sur l\'étagère.');refresh()}
+let tm;function msg(t){t=W(t);$('msg').textContent=t;const o=$('toast');o.textContent=t;o.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>o.classList.remove('on'),2800)}
+function pH(v){return phTrue(Ca*(S.tool==='pip'&&!S.pipR?.97:1),S.acid,S.rinsedN?.1:.094,v,M.pKa)}
+const off=()=>(S.bubble?.3:0)+(S.funnel?.25:0)+(has('tuile')?0:.15);
+const ready=()=>S.filled&&S.under&&S.acid>0&&S.ind;
+const ID=()=>M.ind[S.ind],T=v=>{const I=ID();return M.gen?(v/vsys()-I.f0)/(2*I.w)+.5:(pH(v)-I.lo)/(I.hi-I.lo)},colV=v=>{const I=ID(),t=Math.min(1,Math.max(0,T(v))),c=I.a.map((a,i)=>a+(I.b[i]-a)*t);return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${c[3].toFixed(2)})`};
+function errs(){const e=[],E=(t,c,r)=>e.push({t:W(t),c:W(c),r:W(r)});
+ if(!S.rinsedN)E('Burette non rincée avec @T.','l\'eau restante dilue @T : sa concentration réelle est plus faible (environ −6 %), il faut verser un volume plus grand.','rincer la burette avec quelques mL de soude avant de la remplir.');
+ if(S.bubble)E('Bulle d\'air non chassée sous le robinet.','la bulle est comptée dans la lecture sans être du liquide versé : lecture faussée d\'environ +0,30 mL.','ouvrir brièvement le robinet pour chasser la bulle, puis ajuster le niveau.');
+ if(S.funnel)E('Entonnoir laissé sur la burette.','des gouttes retombent pendant le titrage : lecture faussée d\'environ +0,25 mL.','retirer l\'entonnoir après le remplissage.');
+ if(S.spill)E('Burette remplie sans entonnoir.','du titrant est renversé : perte de réactif et paillasse souillée.','utiliser un entonnoir pour remplir la burette.');
+ if(S.tool==='pip'&&!S.pipR)E('Pipette non rincée avec la solution à prélever.','la solution est diluée par l\'eau restante (environ −3 %) : le volume équivalent est trop petit et le résultat faussé.','rincer la pipette avec quelques portions de la solution avant le prélèvement.');
+ if(S.tool==='epr')E('Éprouvette graduée utilisée pour prélever @S.','verrerie peu précise : le volume prélevé n\'est pas exactement le volume voulu (voir le détail du prélèvement).','utiliser la pipette jaugée de 10 mL, rincée avec @S.');
+ if(S.vessel==='bec')E('Bécher utilisé à la place de l\'erlenmeyer.','l\'agitation est difficile et le liquide peut être projeté : virage moins net.','titrer dans un erlenmeyer en agitant en cercle.');
+ if(!has('tuile'))E('Pas de fond blanc sous le récipient.','le changement de couleur est difficile à voir : on verse un peu trop (environ +0,15 mL).','placer une plaque ou une feuille blanche sous l\'erlenmeyer.');
+ if(M.gen&&S.ind&&ID().bad)E('Indicateur inadapté : '+ID().n+'.','le virage est vu au mauvais moment : '+ID().bad,'choisir l\'indicateur adapté à ce dosage.');
+ if(!M.gen&&S.ind&&!goodInds(jumpOf()).includes(S.ind))E('Indicateur mal choisi pour ce dosage.','sa zone de virage n\'est pas dans le saut de pH : le changement de couleur est étalé et se produit avant ou après l\'équivalence, ce qui rend le repérage de V\u00e9q imprécis.','choisir un indicateur dont la zone de virage est dans le saut de pH (voir la courbe).');
+ return e}
+// ----- étagère
+function shelf(){$('shelf').innerHTML=ITEMS.map(i=>`<button class="it${has(i[0])?' on':''}" data-k="${i[0]}" aria-pressed="${has(i[0])}"><svg><use href="#s-${i[2]}"/></svg>${i[1]}${has(i[0])?'<br><small style="color:#0f6f66;font-weight:700">✓ posé</small>':''}</button>`).join('');
+ $('shelf').querySelectorAll('.it').forEach(b=>b.onclick=()=>toggle(b.dataset.k))}
+function toggle(k){if(has(k)){S.items.delete(k);
+  if(k==='bur'){S.filled=S.bubble=S.funnel=S.rinsedN=S.under=false;S.V=0;S.pts=[]}
+  if(k==='ent')S.funnel=false;
+  if((k==='erl'&&S.vessel==='erl')||(k==='bec'&&S.vessel==='bec')){S.vessel=null;S.acid=0;S.ind=null;S.under=false}
+  msg(NAME[k]+' rangé.')}else{S.items.add(k);msg(NAME[k]+' posé sur la paillasse.')}refresh()}
+// ----- gestes
+function acts(){const a=[];
+ if(has('bur')&&has('naoh')&&!S.filled&&!S.rinsedN)a.push(['Rincer la burette avec @T',()=>{S.rinsedN=true;msg('Burette rincée avec @T : elle ne contient plus d\'eau.')}]);
+ if(has('bur')&&has('ent')&&!S.funnel)a.push(['Poser l\'entonnoir sur la burette',()=>{S.funnel=true;msg('Entonnoir posé sur la burette.')}]);
+ if(has('bur')&&has('naoh')&&!S.filled)a.push(['Remplir la burette avec @T',()=>{S.filled=true;S.bubble=true;if(!S.funnel){S.spill=true;msg('Burette remplie, mais de @T a coulé sur la paillasse (pas d\'entonnoir).')}else msg('Burette remplie de @T.')}]);
+ if(S.funnel&&S.filled)a.push(['Retirer l\'entonnoir',()=>{S.funnel=false;msg('Entonnoir retiré.')}]);
+ if(S.filled&&S.bubble)a.push(['Chasser la bulle d\'air sous le robinet',()=>{S.bubble=false;msg('Bulle chassée : le bas de la burette est plein de liquide.')}]);
+ if(has('pip')&&has('hcl')&&!S.pipR)a.push(['Rincer la pipette avec @S',()=>{S.pipR=true;msg('Pipette rincée avec la solution à doser.')}]);
+ if(!S.acid&&has('hcl'))['pip','epr'].forEach(t=>['erl','bec'].forEach(v=>{if(has(t)&&has(v))a.push([`Prélever @V mL de @S (${t==='pip'?'pipette':'éprouvette'}) → ${v==='erl'?'erlenmeyer':'bécher'}`,()=>{S.tool=t;S.vessel=v;S.acid=t==='pip'?M.va:Math.round((M.va+(Math.random()-.5)*M.ep)*100)/100;msg('Échantillon versé dans le '+(v==='erl'?'erlenmeyer':'bécher')+'.')}])}));
+ if(S.acid&&!S.ind)['phph','bbt'].forEach(i=>{if(has(i))a.push(['Ajouter 3 gouttes d\'indicateur : '+M.ind[i].n,()=>{S.ind=i;msg('Indicateur ajouté.')}])});
+ if(S.acid&&has('bur')&&!S.under)a.push(['Placer le récipient sous la burette',()=>{S.under=true;msg('Récipient placé sous la burette.')}]);
+ return a}
+function renderActs(){const a=acts();$('acts').innerHTML=a.length?'':'<span class="mut">Aucun geste possible pour l\'instant avec ce matériel.</span>';
+ a.forEach(g=>{const b=document.createElement('button');b.textContent=W(g[0]);b.onclick=()=>{g[1]();refresh()};$('acts').appendChild(b)})}
+// ----- scène
+function scene(){let s='<rect x="0" y="358" width="320" height="22" fill="#cfd8d6"/><rect x="0" y="358" width="320" height="2" fill="#aab9b6"/>';
+ if(has('tuile'))s+='<polygon points="62,348 258,348 280,370 40,370" fill="#fff" stroke="#6f827f" stroke-width="1.5"/><text x="160" y="364" font-size="9" text-anchor="middle" fill="#6f827f">plaque blanche</text>';
+ if(has('bur')){const ly=40+S.V/50*210;
+  s+='<rect x="30" y="352" width="115" height="8" rx="2" fill="#3b4a49"/><rect x="44" y="30" width="7" height="324" fill="#5b6b69"/><rect x="44" y="80" width="96" height="6" fill="#5b6b69"/><rect x="138" y="74" width="24" height="16" rx="3" fill="#5b6b69"/>';
+  s+='<rect x="140" y="40" width="20" height="210" fill="#f1f7f6" stroke="#12302f" stroke-width="1.5"/>';
+  if(S.filled)s+=`<rect x="141" y="${ly}" width="18" height="${250-ly}" fill="#cfe3f3"/>`;
+  for(let k=0;k<=50;k+=5){const y=40+k*4.2;s+=`<line x1="${k%10?144:141}" x2="150" y1="${y}" y2="${y}" stroke="#12302f" stroke-width=".8"/>`;if(k%10==0)s+=`<text x="137" y="${y+3}" font-size="8" text-anchor="end" fill="#5a7270">${k}</text>`}
+  s+='<rect x="136" y="250" width="28" height="6" rx="3" fill="#b4541a"/><path d="M144 256h12l-4 16h-4z" fill="#f1f7f6" stroke="#12302f" stroke-width="1.5"/>';
+  if(S.filled&&S.bubble)s+='<ellipse cx="150" cy="265" rx="2.5" ry="4" fill="#fff" stroke="#12302f" stroke-width=".7"/>';
+  if(S.funnel)s+='<path d="M124 8h52l-20 26h-12z" fill="#f1f7f6" stroke="#12302f" stroke-width="1.5"/><rect x="146" y="34" width="8" height="8" fill="#f1f7f6" stroke="#12302f"/>'}
+ if(S.vessel){const dx=S.under?0:100,tot=S.acid+S.V,lvl=Math.round(340-Math.min(22,tot/3)),c=S.ind?colV(S.V):'#e6f0f5';
+  s+=`<g transform="translate(${dx},0)">`;
+  if(S.vessel==='erl'){const hw=12+(lvl-318)/40*38;s+=`<polygon points="${150-hw},${lvl} ${150+hw},${lvl} 200,358 100,358" fill="${c}"/><polygon points="138,296 162,296 162,318 200,358 100,358 138,318" fill="none" stroke="#12302f" stroke-width="2" stroke-linejoin="round"/>`}
+  else s+=`<rect x="112" y="${lvl-10}" width="76" height="${358-lvl+10}" fill="${c}"/><path d="M112 306v52h76v-52" fill="none" stroke="#12302f" stroke-width="2"/>`;
+  s+='</g>'}
+ $('scene').innerHTML=s}
+// ----- courbe
+function draw(c,P,xm,vm,dot){const g=c.getContext('2d'),W=c.width,H=c.height,L=50,R=14,T=14,B=40,X=v=>L+v/xm*(W-L-R),Y=p=>T+(14-p)/14*(H-T-B);
+ g.clearRect(0,0,W,H);g.font='18px system-ui';g.fillStyle='#5a7270';g.strokeStyle='#dde6e4';g.lineWidth=1;g.setLineDash([]);
+ for(let p=0;p<=14;p+=2){g.beginPath();g.moveTo(L,Y(p));g.lineTo(W-R,Y(p));g.stroke();g.textAlign='right';g.fillText(p,L-8,Y(p)+6)}
+ for(let i=0;i<=6;i++){const v=xm/6*i;g.beginPath();g.moveTo(X(v),T);g.lineTo(X(v),H-B);g.stroke();g.textAlign='center';g.fillText(Number(v.toFixed(1)),X(v),H-B+22)}
+ g.fillText('V (mL)',W/2,H-6);
+ if(vm!=null){g.strokeStyle='#b4541a';g.setLineDash([6,5]);g.beginPath();g.moveTo(X(vm),T);g.lineTo(X(vm),H-B);g.stroke();g.setLineDash([])}
+ if(!P.length)return;g.strokeStyle='#0f6f66';g.lineWidth=3;g.beginPath();P.forEach((q,i)=>i?g.lineTo(X(q.v),Y(q.p)):g.moveTo(X(q.v),Y(q.p)));g.stroke();
+ if(dot){g.fillStyle='#b4541a';P.forEach(q=>{g.beginPath();g.arc(X(q.v),Y(q.p),5,0,7);g.fill()})}}
+function curve(){draw($('cv'),S.pts,S.V>28?50:30,null,true)}
+// ----- titrage
+function vsys(){return (Ca/K)*(S.acid/M.va)*(S.tool==='pip'&&!S.pipR?.97:1)*(S.rinsedN?1:1/.94)}
+function add(dv){if(!ready()){msg('Ta paillasse n\'est pas prête : il faut une burette remplie, un récipient avec @S, l\'indicateur, et le récipient sous la burette.');return}
+ if(!(dv>0)){msg('Entre un volume positif, par exemple 0,25.');return}
+ const vs=vsys();let w=null;if(!S.done&&S.V>=vs*.85&&dv>=.5)w='⚠️ Tu es près de l\'équivalence : un grand ajout risque de dépasser le virage. Utilise +0,1 mL ou une goutte.';
+ S.V=Math.min(50,Math.round((S.V+dv)*100)/100);const R=S.V+off();
+ if($('aide').checked)S.meterUsed=true;
+ S.pts.push({v:R,p:M.gen?0:Math.round((pH(S.V)+gauss()*.03)*100)/100});
+ if(!S.done&&T(S.V)>=.5){S.done=true;const vth=Ca/K;S.run={R:R,vth:vth,dil:vs-vth,dep:S.V-vs,lec:off()};msg('🎯 Changement de couleur persistant. Relève la burette puis passe à l\'exploitation ④.')}
+ else if(!S.done)msg(w||'Tu verses @T…');
+ refresh()}
+function commit(){if(!S.done||S.committed)return;const r=S.run,q=num('q1'),v=isFinite(q)?q:r.R;essais.push({v:v,c:K*v,e:errs(),acid:S.acid,tool:S.tool,vth:r.vth,dil:r.dil,dep:r.dep,lec:r.lec,R:r.R});S.committed=true;table()}
+function dEq(){if(!S.meterUsed||M.gen)return null;const P=S.pts.slice().sort((a,b)=>a.v-b.v);let b=null;for(let i=1;i<P.length;i++){const dv=P[i].v-P[i-1].v;if(dv<=0)continue;const s=(P[i].p-P[i-1].p)/dv;if(!b||s>b.s)b={s:s,v:(P[i].v+P[i-1].v)/2}}return P.length>=5&&b&&b.s>2?b:null}
+function mtable(){const on=!M.gen&&$('aide').checked&&S.pts.length;$('mtab').hidden=!on;if(!on)return;const d=$('der').checked;$('dh').hidden=!d;
+ $('mrows').innerHTML=S.pts.map((q,i)=>{const p=S.pts[i-1],dv=i?q.v-p.v:0;return `<tr><td>${i+1}</td><td>${fr(q.v,2)}</td><td>${fr(q.p,2)}</td>${d?`<td>${dv>0?fr((q.p-p.p)/dv,1):'–'}</td>`:''}</tr>`}).join('')}
+function table(){const tb=$('rows');
+ if(!essais.length){tb.innerHTML='<tr><td colspan="3" class="mut">Aucun essai enregistré.</td></tr>';$('stats').textContent=''}
+ else{tb.innerHTML=essais.map((e,i)=>`<tr><td>${i+1}</td><td>${fr(e.v,2)}</td><td>${fr(e.c,M.d)}</td></tr>`).join('');
+  const m=mean();let t=`Moyenne : <b>${fr(m,M.d)} ${M.u}</b>`;
+  if(essais.length>1){const sd=Math.sqrt(essais.reduce((s,e)=>s+(e.c-m)**2,0)/(essais.length-1));t+=` · écart-type : ${fr(sd,M.d)} · RSD : ${fr(sd/m*100,2)} %`}
+  $('stats').innerHTML=t}
+ $('next').disabled=!S.committed;$('bilan').disabled=!S.done;$('verif').disabled=!S.done;$('fiche').disabled=!S.pts.length}
+const mean=()=>essais.reduce((s,e)=>s+e.c,0)/essais.length;
+function bilan(){commit();const n=essais.length,m=mean(),ve=essais.reduce((s,e)=>s+e.v,0)/n,vth=Ca/K,err=(m-Ca)/Ca*100,a=Math.abs(err),sg=x=>(x>=0?'+':'')+fr(x,2)+' mL';
+ let sd=0;if(n>1)sd=Math.sqrt(essais.reduce((s,e)=>s+(e.c-m)**2,0)/(n-1));
+ const dv=ve-vth,ne=[...new Set(essais.flatMap(e=>e.e.map(x=>x.t)))].length;
+ let cl='bad',ap='❌ Résultat non satisfaisant, mais ne te décourage pas : en laboratoire, même les professionnels recommencent. Lis les corrections ci-dessous, applique-les et refais un essai. Tu vas progresser très vite !';
+ if(a<=1){cl='ok';ap=Math.abs(dv)<=.05?`✅ Résultat satisfaisant. Bravo ! Ton écart n'est que de ${sg(dv)}, soit moins d'une goutte : c'est la précision d'un vrai laborantin. Continue comme ça !`:`✅ Résultat satisfaisant. Tu maîtrises la méthode ! Ton défi maintenant : descendre sous une goutte d'écart (0,05 mL).`;if(ne)ap+=` Corrige encore ${ne>1?'les '+ne+' petites erreurs':'la petite erreur'} signalée${ne>1?'s':''} ci-dessous pour être encore plus précis.`}
+ else if(a<=3){cl='mid';ap='⚠️ Résultat à améliorer : tu y es presque ! Un petit effort sur les points ci-dessous et tu seras au niveau. Refais un essai pour voir ton progrès.'}
+ let o=`<h2 style="margin-top:14px">📊 Bilan expérimental</h2><dl class="bl"><dt>Valeur réelle</dt><dd>${fr(Ca,M.d)} ${M.u}</dd><dt>Valeur obtenue (moyenne)</dt><dd>${fr(m,M.d)} ${M.u}</dd><dt>V<sub>éq</sub> réel</dt><dd>${fr(vth,2)} mL</dd><dt>V<sub>éq</sub> obtenu (lu)</dt><dd>${fr(ve,2)} mL</dd><dt>Écart de volume</dt><dd>${sg(ve-vth)}</dd><dt>Erreur relative</dt><dd>${fr(err,2)} %</dd><dt>Nombre d'essais</dt><dd>${n}</dd>`+(n>1?`<dt>Écart-type</dt><dd>${fr(sd,M.d)} ${M.u}</dd><dt>RSD</dt><dd>${fr(sd/m*100,2)} %</dd>`:'')+`</dl><div class="msg2 ${cl}">${ap}</div>`;
+ o+=cmp();
+ o+='<h2 style="margin-top:14px">Volume réel / volume lu</h2>'+essais.map((e,i)=>`<div class="er v"><b>Essai ${i+1}</b><br>V<sub>éq</sub> réel = ${fr(e.vth,2)} mL<br>V<sub>éq</sub> lu = ${fr(e.v,2)} mL<br><b>Écart = ${sg(e.v-e.vth)}</b><br><small>Origine : réactifs (dilutions, volume d'échantillon) ${sg(e.dil)} · ${e.dep<-.05?'virage avant l\'équivalence':'dépassement du virage'} ${sg(e.dep)} · lecture de la burette ${sg(e.lec)} · saisie/lecture ${sg(e.v-e.R)}</small></div>`).join('');
+ const ep=essais.map((e,i)=>[e,i]).filter(x=>x[0].tool==='epr');
+ if(ep.length)o+='<h2 style="margin-top:14px">Prélèvement avec l\'éprouvette</h2>'+ep.map(x=>{const e=x[0],d=e.acid-M.va;return `<div class="er"><b>Essai ${x[1]+1}</b><br>Volume réellement prélevé : <b>${fr(e.acid,2)} mL</b><br>Volume théorique attendu : ${fr(M.va,2)} mL<br>Écart de prélèvement : ${sg(d)}<br>Impact : le calcul suppose ${fr(M.va,2)} mL, donc V<sub>éq</sub> est décalé de ${sg(Ca/K*d/M.va)} et le résultat faussé de ${fr(d/M.va*100,2)} %.</div>`}).join('');
+ const all=[...new Map(essais.flatMap(e=>e.e).map(x=>[x.t,x])).values()];
+ o+='<h2 style="margin-top:14px">Erreurs de manipulation</h2>'+(all.length?all.map(x=>`<div class="er">❌ ${x.t}<br><b>Conséquence :</b> ${x.c}<br><b>Correction :</b> ${x.r}</div>`).join(''):'<p>✅ Aucune erreur de manipulation détectée : ta paillasse était bien préparée.</p>');
+ o+='<button id="rap" class="main" style="width:100%;margin-top:6px">Copier mon rapport de TP</button>';
+ $('verdict').innerHTML=o;
+ $('rap').onclick=()=>{const t=`RAPPORT DE TP – ${M.t2}\nBut : déterminer ${M.rp} (prise d'essai : ${M.va} mL ; titrant : ${M.tn.replace('Flacon ','')}).\nRelation : ${M.eq}\n`+essais.map((e,i)=>`Essai ${i+1} : Véq = ${fr(e.v,2)} mL ; ${M.rp} = ${fr(e.c,M.d)} ${M.u}`).join('\n')+`\nMoyenne : ${M.rp} = ${fr(m,M.d)} ${M.u}`+(n>1?` ; écart-type = ${fr(sd,M.d)} ; RSD = ${fr(sd/m*100,2)} %`:'')+`\nValeur réelle : ${fr(Ca,M.d)} ${M.u} ; erreur relative : ${fr(err,2)} %\nErreurs de manipulation : ${all.length?all.map(x=>x.t).join(' | '):'aucune'}\nConclusion : ${ap}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>msg('Rapport copié : colle-le dans ton cahier ou ton document.')).catch(()=>msg('Copie impossible sur ce navigateur.'))}}
+function cmp(){const r=S.run,e=essais[essais.length-1],d=dEq(),L=(n,v)=>`<dt>${n}</dt><dd>${v}</dd>`;
+ return `<h2 style="margin-top:14px">Comparaison des valeurs de V<sub>éq</sub></h2><dl class="bl">${L('Théorique (référence)',fr(r.vth,2)+' mL')}${L('Ton résultat',fr(e.v,2)+' mL')}${L('Lecture au virage (indicateur)',fr(r.R,2)+' mL')}${L('Dérivée de tes mesures',M.gen?'sans objet (pas de pH-mètre)':d?fr(d.v,2)+' mL':'pH-mètre non utilisé ou mesures insuffisantes')}${L('Tangentes parallèles','onglet Titrages du labo')}</dl><p class="mut" style="font-size:14px">Ces valeurs peuvent différer légèrement de la théorie : lecture de la burette, pas d'ajout${M.gen?'':', incertitude du pH-mètre (≈ ±0,03)'}. Une valeur différente n'est pas forcément fausse : compare-la et explique l'écart. Rien n'est supprimé à ta place.</p>`}
+function verify(){if(!S.done){msg('Termine d\'abord le titrage, jusqu\'au changement de couleur.');return}commit();
+ const c={vth:S.run.vth,ca:Ca,gi:goodNow()};
+ $('qres').innerHTML='<h2 style="margin-top:12px">Vérification de tes réponses</h2>'+MANIPS.questions.map(q=>{const v=q.t==='txt'?'':q.t==='sel'?$('q'+q.id).value:num('q'+q.id),k=q.check?q.check(v,c):null;return `<div class="er ${k&&k.ok?'v':''}"><b>${q.n}.</b> ${k?(k.ok?'✅ ':'❌ ')+k.m:'📝 Réponse libre : compare-la avec la conclusion de la correction.'}</div>`}).join('')}
+function fiche(){const P=S.pts,r=S.run,g=id=>($('q'+id)&&$('q'+id).value||'').trim(),q1=num('q1'),d=dEq(),er=[...new Set(essais.flatMap(e=>e.e.map(x=>x.t)))],ind=g(2)&&M.ind[g(2)]?M.ind[g(2)].n:'à compléter',
+ sec=[['Objectif',M.hp],
+ ['Principe','À l\'équivalence, les réactifs ont réagi dans les proportions stœchiométriques. L\'équivalence est repérée par le virage d\'un indicateur'+(M.gen?'.':' ou par le saut de pH.')],
+ ['Réaction chimique',M.eq],
+ ['Matériel',[...S.items].filter(k=>!['hcl','naoh','phph','bbt','eau'].includes(k)).map(k=>NAME[k]).join(', ')||'À compléter'],
+ ['Réactifs',plain(M.tn)+' ; '+plain(M.sn)+' ; indicateur : '+(S.ind?M.ind[S.ind].n:'à compléter')+' ; eau distillée.'],
+ ['Protocole','À rédiger avec tes mots : rinçage et remplissage de la burette, prélèvement de l\'échantillon, ajout de l\'indicateur, ajout progressif du titrant jusqu\'au changement de couleur.'],
+ ['Tableau des mesures',S.meterUsed&&P.length&&!M.gen?'V lu (mL) → pH : '+P.map(x=>fr(x.v,2)+' → '+fr(x.p,2)).join(' ; '):'Volume lu au virage : '+(r?fr(r.R,2)+' mL':'à compléter')],
+ ['Courbe de titrage',S.meterUsed&&P.length&&!M.gen?'Courbe pH = f(V) tracée avec '+P.length+' points (joins une capture d\'écran).':'Sans objet ou à compléter (pH-mètre non utilisé).'],
+ ['Détermination de V\u00e9q','Volume lu au virage : '+(r?fr(r.R,2)+' mL':'à compléter')+(M.gen?'':' ; dérivée : '+(d?fr(d.v,2)+' mL':'à compléter'))+' ; ton résultat : '+(isFinite(q1)?fr(q1,2)+' mL':'à compléter')+'.'],
+ ['Calcul du résultat',isFinite(q1)?plain(fm({v:q1,c:K*q1})):'À compléter : '+plain(M.fmH)],
+ ['Choix de l\'indicateur',ind+'.'],
+ ['Erreur expérimentale',g(5)?'Erreur relative : '+g(5)+' %.':'À calculer : (valeur obtenue − valeur de référence) / valeur de référence × 100.'],
+ ['Interprétation',er.length?'Sources d\'erreur rencontrées : '+er.join(' ')+' À toi d\'expliquer leur effet.':'À rédiger : origine des écarts éventuels (lecture, virage, matériel).'],
+ ['Conclusion',g(7)||'À rédiger : résultat trouvé, qualité du résultat, améliorations possibles.']];
+ $('fichebox').innerHTML='<h2 style="margin-top:14px">TP — '+M.t2.toUpperCase()+'</h2>'+sec.map((s,i)=>`<div class="er v"><b>${i+1}. ${s[0]}</b><br>${s[1]}</div>`).join('')+'<button id="fc" class="main" style="width:100%">Copier la fiche TP</button>';
+ $('fc').onclick=()=>{const t='TP — '+M.t2+'\n'+sec.map((s,i)=>(i+1)+'. '+s[0]+'\n'+plain(s[1])).join('\n\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>msg('Fiche TP copiée.')).catch(()=>msg('Copie impossible sur ce navigateur.'))}}
+// ----- simulation théorique (acide-base)
+const simPH=(t,C,V,T,K2,v)=>{const a=t[0]==='A',k=t[1]==='f'?(a?K2:14-K2):null,p=phTrue(C,V,T,v,k);return a?p:14-p};
+function sim(){const t=$('st').value,C=num('sC'),V=num('sV'),T2=num('sT'),K2=num('sK'),w=t[1]==='f',o=[];
+ if(!(C>0&&V>0&&T2>0)){$('sres').innerHTML='<div class="msg2 bad">Concentrations et volume doivent être des nombres positifs.</div>';return}
+ if(w&&!(K2>0&&K2<14)){$('sres').innerHTML='<div class="msg2 bad">Le pKa doit être compris entre 0 et 14.</div>';return}
+ const ve=C*V/T2,P=[],N=300,xm=ve*2.2,f=v=>simPH(t,C,V,T2,K2,v);
+ for(let i=0;i<=N;i++){const v=xm*i/N;P.push({v:v,p:f(v)})}
+ let b=null;for(let i=1;i<P.length;i++){const s=Math.abs((P[i].p-P[i-1].p)/(P[i].v-P[i-1].v));if(!b||s>b.s)b={s:s,v:(P[i].v+P[i-1].v)/2}}
+ const a=f(ve-.05),z=f(ve+.05),j=[Math.min(a,z),Math.max(a,z)],gi=goodInds(j);
+ if(ve>50)o.push('⚠️ Véq dépasse 50 mL : une burette de 50 mL ne suffit pas. Augmente la concentration du titrant ou diminue la prise d\'essai.');
+ if(j[1]-j[0]<1)o.push('⚠️ Le saut de pH est très faible (solutions trop diluées ou acide/base trop faible) : le repérage de l\'équivalence sera imprécis.');
+ $('cs').style.display='block';draw($('cs'),P,xm,ve,false);
+ $('sres').innerHTML=`<div class="msg2 mid" style="margin-top:10px">Résultats issus d'une simulation théorique.</div><dl class="bl"><dt>Titrant</dt><dd>${t[0]==='A'?'NaOH':'HCl'} ${fr(T2,3)} mol/L</dd><dt>V<sub>éq</sub> théorique</dt><dd>${fr(ve,2)} mL</dd><dt>pH initial</dt><dd>${fr(f(0),2)}</dd><dt>pH à la demi-équivalence</dt><dd>${fr(f(ve/2),2)}</dd><dt>pH à l'équivalence</dt><dd>${fr(f(ve),2)}</dd><dt>Saut de pH (±0,05 mL)</dt><dd>${fr(j[0],1)} → ${fr(j[1],1)}</dd><dt>V<sub>éq</sub> par la dérivée</dt><dd>${fr(b.v,2)} mL</dd><dt>Indicateur adapté</dt><dd>${gi.length?gi.map(k=>IND[k].n).join(', '):'aucun de la liste'}</dd></dl>${o.map(x=>`<div class="msg2 bad" style="margin-bottom:6px">${x}</div>`).join('')}<small>Tangentes parallèles : voir l'onglet Titrages du labo. Vérifie avec ta méthode et tes données expérimentales.</small>`}
+function setMode(m){$('sim').hidden=m!=='sim';$('manw').style.display=m==='man'?'grid':'none';$('steps').style.display=m==='man'&&!(M&&M.sp)?'':'none';$('mSim').className=m==='sim'?'main':'';$('mMan').className=m==='man'?'main':'';MODE=m;
+ $('mnote').textContent=m==='sim'?'Résultats issus d\'une simulation théorique : le logiciel calcule tout à ta place.':'Tu réalises la manipulation toi-même : le logiciel t\'accompagne, mais ne fait pas le travail à ta place.'}
+let MODE='man';
+// ----- aide
+function hint(){const m=[
+ [!has('bur'),'Il te faut un instrument pour verser @T avec précision, goutte à goutte.'],
+ [has('bur')&&!S.rinsedN&&!S.filled,'Une burette doit être rincée avec la solution qu\'elle va contenir.'],
+ [!S.filled,'Remplis la burette avec @T. Quel objet évite les pertes ?'],
+ [S.funnel&&S.filled,'Pense à retirer l\'entonnoir avant de titrer.'],
+ [S.bubble,'Une bulle d\'air sous le robinet fausse le volume lu.'],
+ [!S.acid,'Prélève exactement @V mL de @S : quelle verrerie est la plus précise ? Pense à la rincer avec @S.'],
+ [!S.ind,'Comment verras-tu le virage ? Il te faut un indicateur coloré.'],
+ [!S.under,'Place le récipient sous la burette.'],
+ [!has('tuile'),'Un fond blanc aide à voir nettement le changement de couleur.']];
+ const h=m.find(x=>x[0]);return W(h?h[1]:'Tout est prêt : ajoute @T par gros volumes, puis goutte à goutte près du virage.')}
+$('help').onclick=()=>{$('helpbox').hidden=!$('helpbox').hidden};
+$('h1').onclick=()=>{const t=$('helptxt');t.hidden=false;t.innerHTML='<b>Matériel utile pour ce dosage :</b><ul>'+[['Burette + statif','verser le titrant avec précision'],['Entonnoir','remplir la burette sans perte'],[M.tn,'solution titrante de concentration connue'],[M.pn,'prélever exactement '+M.va+' mL d\'échantillon'],['Erlenmeyer','titrer sans projections'],['Indicateur','repérer le virage : lequel est adapté ?'],['Plaque blanche','voir nettement la couleur']].map(x=>'<li>'+x[0]+' : '+x[1]+'</li>').join('')+'</ul><small>Éprouvette et bécher existent aussi : à toi de juger s\'ils conviennent.</small>'};
+$('h2').onclick=()=>{const t=$('helptxt');t.hidden=false;t.textContent=hint()};
+// ----- câblage
+document.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>add(parseFloat(b.dataset.dv)));
+$('aide').onchange=refresh;
+$('next').onclick=()=>{resetTitr();S.bubble=false;S.funnel=false;if(S.filled)msg('Burette remise à zéro. Prépare un nouvel essai : prélève @S, ajoute l\'indicateur…');refresh()};
+$('bilan').onclick=bilan;
+$('fresh').onclick=newAll;
+function steps(){const mat=has('bur')&&has('naoh')&&has('hcl')&&(has('erl')||has('bec'))&&(has('pip')||has('epr'))&&(has('phph')||has('bbt')),
+ k=S.done?4:ready()?3:mat?2:1,N=MANIPS.etapes;
+ $('steps').innerHTML=N.map((n,i)=>`<div class="st${i+1==k?' on':i+1<k?' dn':''}"><b>${'①②③④'[i]}</b>${n}</div>`).join('')}
+function refresh(){shelf();renderActs();scene();table();steps();
+ const r=ready();document.querySelectorAll('[data-dv]').forEach(b=>b.disabled=!r);
+ $('vol').textContent=r?fr(S.V>0?S.V+off():0,2)+' mL':(S.filled?'0,00 mL':'–');
+ $('lec').textContent=r?'Lecture initiale : 0,00 mL · 1 goutte ≈ 0,05 mL':'';
+ const tt=r?T(S.V):0,sl=r&&!S.done&&(S.V>=vsys()*.85||tt>.02);
+ $('slow').hidden=!sl;if(sl)$('slow').textContent='🐢 Tu approches de l\'équivalence : ralentis. Ajoute @T par petits volumes (+0,1 mL), puis goutte à goutte, en agitant, jusqu\'au changement de couleur.';
+ $('vir').innerHTML=S.done?'<div class="bn"><b>🎯 Changement de couleur persistant observé.</b><br>Relève le volume sur la burette puis passe à l\'exploitation ④ : à toi de déterminer V<sub>éq</sub> et le résultat.</div>':'';
+ const p=$('aide').checked&&S.acid>0;$('phrow').hidden=!p;$('cardcurve').hidden=!$('aide').checked;
+ if(p)$('phv').textContent=fr(S.pts.length?S.pts[S.pts.length-1].p:pH(0),2);mtable();if($('aide').checked)curve()}
+
+let M;const cap=s=>s[0].toUpperCase()+s.slice(1),W=s=>s.replace(/@T/g,M.T).replace(/@S/g,M.S).replace(/@V/g,M.va);
+const fm=e=>M.gen?`${M.r} = ${fr(K,4)} ${M.u}/mL × ${fr(e.v,2)} mL = ${fr(e.c,M.d)} ${M.u}`:`C<sub>a</sub> = C<sub>b</sub> × V<sub>éq</sub> / V<sub>a</sub> = 0,100 × ${fr(e.v,2)} / 10,0 = ${fr(e.c,4)} mol/L`;
+const RO=[225,238,250,.4],PK=[220,40,150,.85],YL=[245,205,40,.85],OR=[230,80,50,.85],BL=[40,100,200,.85],YB=[240,205,40,.85];
+const G=o=>Object.assign({gen:1,ep:1.5,d:2,u:'°f',S:"l'eau",ec:'Éprouvette 100 mL',pn:'Pipette jaugée 100 mL',va:100},o);
+const MS={
+hcl:{t:'Acide fort par base forte (HCl / NaOH)',hp:"Dose une solution d'acide chlorhydrique par la soude.",T:'la soude',S:"l'acide",tn:'Flacon NaOH 0,100 mol/L',sn:'Flacon HCl à doser',va:10,cb:.1,K:.01,u:'mol/L',d:4,ep:1,r:'C<sub>a</sub>',rp:'Ca',ec:'Éprouvette 25 mL',pn:'Pipette jaugée 10 mL',t2:"Titrage de l'acide chlorhydrique par la soude",eq:"H3O+ + OH- → 2 H2O ; à l'équivalence Ca·Va = Cb·Véq",fmH:'C<sub>a</sub> = C<sub>b</sub> × V<sub>éq</sub> / V<sub>a</sub> avec C<sub>b</sub> = 0,100 mol/L et V<sub>a</sub> = 10,0 mL',ind:IND},
+ta:G({t:'Alcalinité : TA (eau + HCl)',hp:"Détermine le titre alcalimétrique (TA) d'une eau avec l'acide chlorhydrique.",T:"l'acide chlorhydrique",tn:'Flacon HCl 0,02 mol/L',sn:"Flacon d'eau à analyser",cb:.02,K:1,r:'TA',rp:'TA',t2:"Détermination du TA d'une eau",eq:"OH- + H+ → H2O ; CO3 2- + H+ → HCO3- ; TA (°f) = 1 °f/mL × V",fmH:"TA (°f) = 1 °f/mL × V<sub>éq</sub> (HCl 0,02 mol/L, prise de 100 mL)",ind:{phph:{n:'phénolphtaléine',f0:1,w:.04,a:PK,b:RO},bbt:{n:'hélianthine (méthylorange)',f0:2,w:.04,a:YL,b:OR,bad:"on lit 200 % du TA : c'est le TAC, pas le TA."}}}),
+tac:G({t:'Alcalinité : TAC (eau + HCl)',hp:"Détermine le titre alcalimétrique complet (TAC) d'une eau.",T:"l'acide chlorhydrique",tn:'Flacon HCl 0,02 mol/L',sn:"Flacon d'eau à analyser",cb:.02,K:1,r:'TAC',rp:'TAC',t2:"Détermination du TAC d'une eau",eq:"HCO3- + H+ → CO2 + H2O ; TAC (°f) = 1 °f/mL × V",fmH:"TAC (°f) = 1 °f/mL × V<sub>éq</sub> (HCl 0,02 mol/L, prise de 100 mL)",ind:{phph:{n:'hélianthine (méthylorange)',f0:1,w:.04,a:YL,b:OR},bbt:{n:'bleu de bromothymol',f0:.55,w:.05,a:BL,b:YB,bad:"le virage arrive trop tôt (environ 55 % du volume)."}}}),
+th:G({t:"Dureté de l'eau : TH (EDTA)",hp:"Détermine la dureté totale (TH) d'une eau avec l'EDTA.",T:"l'EDTA",tn:'Flacon EDTA 0,01 mol/L',sn:"Flacon d'eau à analyser",cb:.01,K:1,r:'TH',rp:'TH',t2:"Détermination de la dureté totale d'une eau",eq:"Ca2+ / Mg2+ + Y4- → complexe 1:1 (tampon pH 10) ; TH (°f) = 1 °f/mL × V",fmH:"TH (°f) = 1 °f/mL × V<sub>éq</sub> (EDTA 0,01 mol/L, prise de 100 mL)",ind:{phph:{n:'noir ériochrome T (tampon pH 10)',f0:1,w:.03,a:[170,30,70,.9],b:[40,90,190,.9]},bbt:{n:'phénolphtaléine',f0:1.5,w:.05,a:RO,b:PK,bad:"aucun virage net : tu verses beaucoup trop d'EDTA."}}}),
+cl:G({t:'Chlorures (Mohr, AgNO₃)',hp:"Dose les ions chlorure d'une eau par la méthode de Mohr.",T:"la solution de nitrate d'argent",tn:'Flacon AgNO₃ 0,0100 mol/L',sn:"Flacon d'eau à analyser",va:50,cb:.01,K:7.09,u:'mg/L',d:1,r:'[Cl⁻]',rp:'[Cl-]',ec:'Éprouvette 50 mL',pn:'Pipette jaugée 50 mL',t2:"Dosage des chlorures par la méthode de Mohr",eq:"Ag+ + Cl- → AgCl ; [Cl-] (mg/L) = 7,09 mg/L/mL × V",fmH:"[Cl⁻] (mg/L) = 7,09 mg/L/mL × V<sub>éq</sub> (AgNO₃ 0,0100 mol/L, prise de 50 mL)",ind:{phph:{n:'chromate de potassium K₂CrO₄',f0:1,w:.03,a:YL,b:[190,80,40,.9]},bbt:{n:'phénolphtaléine',f0:1.5,w:.05,a:RO,b:PK,bad:"aucun virage net : tu verses trop de nitrate d'argent."}}}),
+vin:G({t:"Acidité d'un vinaigre (NaOH)",hp:"Dose l'acide éthanoïque d'un vinaigre dilué 10 fois par la soude.",T:'la soude',S:'la solution de vinaigre',tn:'Flacon NaOH 0,100 mol/L',sn:'Flacon de vinaigre dilué 10 fois',va:10,cb:.1,K:.6005,u:'g/100 mL',d:2,ep:1,r:'Acidité',rp:'Acidité',ec:'Éprouvette 25 mL',pn:'Pipette jaugée 10 mL',t2:"Dosage de l'acidité d'un vinaigre",eq:"CH3COOH + OH- → CH3COO- + H2O ; acidité (g/100 mL) = 0,6005 × V",fmH:"Acidité (g/100 mL) = 0,6005 × V<sub>éq</sub> (NaOH 0,100 mol/L, vinaigre dilué 10×, prise de 10 mL)",ind:{phph:{n:'phénolphtaléine',f0:1,w:.04,a:RO,b:PK},bbt:{n:'bleu de bromothymol',f0:.93,w:.05,a:YB,b:BL,bad:"le virage arrive un peu trop tôt (environ 93 % du volume)."}}}),
+sp:{t:'Spectrophotométrie (permanganate)',sp:1}};
+function mkItems(){ITEMS=[['bur','Burette 50 mL + statif','b'],['erl','Erlenmeyer 250 mL','e'],['bec','Bécher 250 mL','k'],['epr',M.ec,'c'],['pip',M.pn,'p'],['ent','Entonnoir','f'],['naoh',M.tn,'n'],['hcl',M.sn,'n'],['phph',cap(M.ind.phph.n),'n'],['bbt',cap(M.ind.bbt.n),'n'],['eau','Eau distillée','n'],['tuile','Plaque blanche','t']];NAME=Object.fromEntries(ITEMS.map(i=>[i[0],i[1]]))}
+function setManip(id){M=MS[id];$('man').value=id;document.body.classList.toggle('sp',!!M.sp);$('steps').style.display=(MODE==='man'&&!M.sp)?'':'none';
+ if(M.sp){$('hp').textContent="Dose une solution colorée avec un spectrophotomètre (loi de Beer-Lambert).";spNew();return}
+ Cb0=M.cb;Va0=M.va;K=M.K;$('hp').innerHTML=M.hp;$('th3').innerHTML=M.r+' ('+M.u+')';$('fm').innerHTML=M.fmH;
+ const ch=$('aide').parentNode;ch.hidden=!!M.gen;if(M.gen)$('aide').checked=false;
+ mkItems();newAll()}
+MS.hcl.pKa=null;
+MS.eth=Object.assign({},MS.hcl,{t:'Acide faible par base forte (CH₃COOH / NaOH)',hp:"Dose une solution d'acide éthanoïque par la soude.",sn:'Flacon CH₃COOH à doser',pKa:4.76,t2:"Titrage de l'acide éthanoïque par la soude",eq:"CH3COOH + OH- → CH3COO- + H2O ; à l'équivalence Ca·Va = Cb·Véq"});
+$('man').innerHTML=['hcl','eth','ta','tac','th','cl','vin','sp'].map(k=>`<option value="${k}">${MS[k].t}</option>`).join('');
+$('man').onchange=()=>setManip($('man').value);
+// ----- spectrophotométrie
+let sp;const eps=l=>Math.exp(-(((l-525)/55)**2)),spNoise=()=>(Math.random()-.5)*.006;
+function spNew(){sp={pts:[],x:Math.round((3+Math.random()*6)*10)/10,u:null,bl:false,l:+$('spl').value};$('spr').hidden=true;$('spa').textContent='–';spDraw();msg('Choisis la longueur d\'onde, fais le blanc, puis mesure tes étalons.')}
+function spMes(c){const l=+$('spl').value;return Math.max(0,.06*eps(l)*c+(sp.bl?0:.04)+spNoise())}
+function spFit(){const p=sp.pts,n=p.length,sx=p.reduce((s,q)=>s+q.c,0),sy=p.reduce((s,q)=>s+q.a,0),sxx=p.reduce((s,q)=>s+q.c*q.c,0),sxy=p.reduce((s,q)=>s+q.c*q.a,0),a=(n*sxy-sx*sy)/(n*sxx-sx*sx),b=(sy-a*sx)/n,my=sy/n,st=p.reduce((s,q)=>s+(q.a-my)**2,0),sr=p.reduce((s,q)=>s+(q.a-a*q.c-b)**2,0);return{a,b,r2:1-sr/st}}
+function spDraw(){const c=$('spc'),g=c.getContext('2d'),W=c.width,H=c.height,L=60,R=14,T=14,B=40,X=v=>L+v/12*(W-L-R),Y=v=>T+(1-v/.8)*(H-T-B);g.clearRect(0,0,W,H);g.font='18px system-ui';g.fillStyle='#5a7270';g.strokeStyle='#dde6e4';
+ for(let v=0;v<=.8;v+=.2){g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke();g.textAlign='right';g.fillText(v.toFixed(1),L-8,Y(v)+6)}
+ for(let v=0;v<=12;v+=2){g.textAlign='center';g.fillText(v,X(v),H-B+22)}g.fillText('C (mg/L)',W/2,H-6);
+ if(sp.pts.length>=2){const f=spFit();g.strokeStyle='#0f6f66';g.lineWidth=3;g.beginPath();g.moveTo(X(0),Y(f.b));g.lineTo(X(12),Y(f.a*12+f.b));g.stroke()}
+ g.fillStyle='#b4541a';sp.pts.forEach(q=>{g.beginPath();g.arc(X(q.c),Y(q.a),6,0,7);g.fill()});
+ if(sp.u&&sp.pts.length>=3){const f=spFit(),cx=(sp.u.a-f.b)/f.a;g.fillStyle='#12302f';g.beginPath();g.arc(X(cx),Y(sp.u.a),7,0,7);g.fill()}}
+function spTab(){$('spt').innerHTML=sp.pts.slice().sort((x,y)=>x.c-y.c).map(q=>`<tr><td>${q.c}</td><td>${q.a.toFixed(3).replace('.',',')}</td></tr>`).join('')+(sp.u?`<tr><td><b>Inconnue</b></td><td>${sp.u.a.toFixed(3).replace('.',',')}</td></tr>`:'')}
+$('spe').innerHTML=[2,4,6,8,10].map(c=>`<button data-c="${c}">Étalon ${c} mg/L</button>`).join('');
+$('spe').querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=+b.dataset.c,a=spMes(c);sp.pts=sp.pts.filter(q=>q.c!==c);sp.pts.push({c,a,bl:sp.bl});sp.u=null;$('spa').textContent=a.toFixed(3).replace('.',',');spTab();spDraw();msg('Étalon '+c+' mg/L mesuré : A = '+a.toFixed(3).replace('.',','))});
+$('spl').oninput=()=>{$('splv').textContent=$('spl').value;if(sp.pts.length||sp.u){sp.pts=[];sp.u=null;spTab();spDraw();msg('Longueur d\'onde changée : refais tes mesures.')}};
+$('spb').onclick=()=>{sp.bl=true;msg('Blanc fait avec l\'eau distillée : le zéro est réglé.')};
+$('spu').onclick=()=>{sp.u={a:spMes(sp.x),bl:sp.bl,l:+$('spl').value};$('spa').textContent=sp.u.a.toFixed(3).replace('.',',');spTab();spDraw();msg('Solution inconnue mesurée : A = '+sp.u.a.toFixed(3).replace('.',','))};
+$('spn').onclick=spNew;
+$('spk').onclick=()=>{if(sp.pts.length<3||!sp.u){msg('Mesure au moins 3 étalons et la solution inconnue.');return}
+ const f=spFit(),cx=(sp.u.a-f.b)/f.a,err=(cx-sp.x)/sp.x*100,a=Math.abs(err),l=sp.u.l,cs=sp.pts.map(q=>q.c),e=[],E=(t,c,r)=>e.push(`<div class="er">❌ ${t}<br><b>Conséquence :</b> ${c}<br><b>Correction :</b> ${r}</div>`),fr2=(x,n)=>x.toFixed(n).replace('.',',');
+ if(Math.abs(l-525)>30)E('Longueur d\'onde inadaptée ('+l+' nm).','la solution n\'absorbe que '+Math.round(eps(l)*100)+' % de son maximum : pente plus faible, mesures moins précises.','se placer à la longueur d\'onde du maximum d\'absorption (λmax ≈ 525 nm pour le permanganate).');
+ if(!sp.u.bl||sp.pts.some(q=>!q.bl))E('Blanc (zéro) non fait avec l\'eau distillée.','toutes les absorbances sont décalées d\'environ +0,040 : la droite ne passe plus par l\'origine.','régler le zéro avec une cuve d\'eau distillée avant les mesures.');
+ if(sp.pts.length<5)E('Moins de 5 étalons mesurés.','la droite d\'étalonnage est moins fiable.','mesurer au moins 5 étalons répartis sur le domaine.');
+ if(cx>Math.max(...cs)||cx<Math.min(...cs))E('Solution inconnue hors du domaine des étalons.','le résultat est une extrapolation, peu fiable.','encadrer l\'inconnue par les étalons (ou la diluer).');
+ let cl='bad',ap='❌ Résultat non satisfaisant, mais ne te décourage pas : même les professionnels refont leur étalonnage. Applique les corrections et recommence, tu vas progresser vite !';
+ if(a<=2){cl='ok';ap='✅ Résultat satisfaisant. Bravo ! Tu as tracé une belle droite d\'étalonnage et ton résultat est très proche de la valeur réelle. Continue comme ça !'}else if(a<=5){cl='mid';ap='⚠️ Résultat à améliorer : tu y es presque ! Un petit effort sur les points ci-dessous et tu seras au niveau.'}
+ $('spr').hidden=false;$('spr').className='';$('spr').innerHTML=`<h2 style="margin-top:12px">📊 Bilan expérimental</h2><dl class="bl"><dt>Valeur réelle</dt><dd>${fr2(sp.x,2)} mg/L</dd><dt>Valeur obtenue</dt><dd>${fr2(cx,2)} mg/L</dd><dt>Erreur relative</dt><dd>${fr2(err,2)} %</dd><dt>Droite : A = a·C + b</dt><dd>a = ${fr2(f.a,4)} ; b = ${fr2(f.b,3)}</dd><dt>R²</dt><dd>${fr2(f.r2,4)}</dd><dt>Étalons mesurés</dt><dd>${sp.pts.length}</dd></dl><div class="msg2 ${cl}">${ap}</div><h2 style="margin-top:14px">Erreurs de manipulation</h2>${e.length?e.join(''):'<p>✅ Aucune erreur de manipulation détectée.</p>'}`;$('spr').scrollIntoView({behavior:'smooth'})};
+$('spl').oninput=$('spl').oninput;
+$('mSim').onclick=()=>setMode('sim');$('mMan').onclick=()=>setMode('man');
+$('der').onchange=refresh;
+$('mvb').onclick=()=>{const v=num('mv');add(v);$('mv').value=''};
+$('verif').onclick=verify;$('fiche').onclick=fiche;
+$('sgo').onclick=sim;
+$('st').onchange=()=>{const t=$('st').value;$('kl').style.display=t[1]==='f'?'':'none';$('sK').value=t==='Af'?'4,76':'9,25'};$('kl').style.display='none';
+$('next').onclick=()=>{resetTitr();buildQA();$('qres').innerHTML='';$('verdict').innerHTML='';$('fichebox').innerHTML='';S.bubble=false;S.funnel=false;if(S.filled)msg('Burette remise à zéro. Prépare un nouvel essai.');refresh()};
+setManip('hcl');setMode('man');
+</script>
+</body>
+</html>
